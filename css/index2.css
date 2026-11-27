@@ -1,0 +1,294 @@
+html {
+    background-color: black;
+    background-image: url(../images/background.png);
+    background-repeat: repeat;
+    background-size: 2048px, 2048px;
+}
+
+.logoSCP {
+    width: 450px;
+    object-fit: cover;
+    margin-left: 1%;
+}
+
+.documentacion {
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    padding: 3px 100px;
+    transition: 0.25s;
+}
+
+.documentacion:hover {
+    border-radius: 100px;
+    background-color: rgba(255, 0, 0, 0.589);
+    transition: 0.25s;
+}
+
+.negrita {
+    font-weight: 900;
+}
+
+h1 {
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    padding: 3px 100px;
+    font-weight: 900px;
+    transition: 0.25s;
+}
+
+h1:hover {
+    border-radius: 100px;
+    background-color: rgba(172, 255, 47, 0.589) ;
+    transition: 0.25s;
+}
+
+.basecuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+}
+
+.cuerpo {
+    margin-right: 20px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    border-left-style: double;
+    border-right-style: double;
+    border-top-style: groove;
+    border-bottom-style: groove;
+    border-left-width: 12px;
+    border-right-width: 12px;
+    border-top-width: 12px;
+    border-bottom-width: 12px;
+    border-color: white;
+    border-radius: 20px;
+    background-image: url(../images/login.png);
+    background-size: cover;
+}
+
+.indicecuerpo {
+    flex: 1;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    border-left-style: double;
+    border-right-style: double;
+    border-top-style: groove;
+    border-bottom-style: groove;
+    border-left-width: 12px;
+    border-right-width: 12px;
+    border-top-width: 12px;
+    border-bottom-width: 12px;
+    border-color: white;
+    border-radius: 20px;
+    font-family:'Courier New', Courier, monospace;
+    color: rgb(60, 255, 0);
+    transition: background-color 0.25s;
+    background-color: black;
+}
+
+.indicecuerpo:hover {
+    transition: 0.25s;
+    background-color: rgb(54, 54, 54);
+    box-shadow: inset 0px 0px 35px 20px black;
+}
+
+.indicecuerpo:active {
+    transition: 0.25s;
+    background-color: black;
+}
+
+.indicecuerpo h1 {
+    color: rgb(60, 255, 0);
+    text-align: left;
+}
+
+.indicedatos {
+    list-style-type: circle;
+}
+
+.indiceficheros {
+    list-style-type: square;
+}
+
+.indicecarpetas {
+    list-style-type: disc;
+}
+
+.indicetabla {
+    display: flex;
+    flex-direction: row;
+    align-items: left;
+    background-repeat: repeat;
+}
+
+.tabla-cuerpo {
+    display: flex;
+    flex-direction: row;
+    align-items: left;
+}
+
+.indicecuerpo li {
+    transition: 0.4s;
+}
+
+.indicecuerpo li a:link {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+}
+
+.indicecuerpo li a:visited {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+}
+
+.indicecuerpo li a:hover {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+    border-style: ridge;
+}
+
+.indicecuerpo li:hover {
+    transform: translateX(5px);
+    transition: 0.4s;
+}
+
+.indicecuerpo li a:focus {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+    border-style: ridge;
+}
+
+.indicecuerpo li a:active {
+    color: yellow;
+    text-decoration: none;
+    border-style: ridge;
+}
+
+.footer {
+    box-shadow: inset 0px 0px 40px -5px white;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    font-family:'Courier New', Arial, Helvetica, sans-serif;
+    justify-content: center;
+    border-style: ridge;
+    border-width: 5px;
+    background-image:image(black);
+    border-radius: 20px;
+    margin-inline: 20px;
+}
+
+.footer div {
+    flex-direction: column;
+    text-align: center;
+    margin-inline: 5px;
+    padding-inline: 20px;
+}
+
+.valor {
+    color: yellow;
+}
+
+.valor:hover {
+    text-decoration: underline;
+}
+
+.clave {
+    color: rgb(255, 136, 245);
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+}
+
+.logout {
+    display: flex;
+    flex-direction: row-reverse;
+    flex: 1;
+    padding: 20px;
+    margin-right: 20px;
+    margin-top: 100px;
+}
+
+.logout button {
+    color: white;
+    font-weight: bold;
+    background-color: black;
+    border-color: white;
+    border-width: 5px;
+    padding-inline: 15px;
+    padding-block: 10px;
+    border-radius: 20px;
+    transition: 0.25s;
+}
+
+.logout button:hover {
+    border-color: red;
+    box-shadow: 0px 0px 15px 5px red;
+    transform: scale(1.10);
+    transition: 0.25s;
+}
+
+.logout button:active {
+    border-color: red;
+    background-color: rgb(131, 0, 0);
+    color: yellow;
+    transform: scale(0.85);
+    transition: 0.25s;
+}
+
+.login {
+    display: flex;
+}
+
+.symbol {
+    color: white;
+    padding: 3px 100px;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.spinner {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-family: monospace;
+}
+
+.spinner:visited {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:active {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:focus {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner::after {
+    content: "|";
+    animation: girarspinner 0.6s steps(1) infinite;
+}
+
+@keyframes girarspinner {
+    0% { content: "|"; }
+    25% { content: "/"; }
+    50% { content: "-"; }
+    75% { content: "\\"; }
+}

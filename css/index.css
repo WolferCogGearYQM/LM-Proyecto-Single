@@ -1,0 +1,136 @@
+html {
+    background-color: black;
+    background-image: url(../images/login.png);
+    background-size: cover;
+}
+
+.login {
+    margin-top: 15%;
+    display: flex;
+    justify-content: center;
+}
+
+.login .ventana {
+    background-color: black;
+}
+
+.ventana {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-style: double;
+    border-width: 7px;
+    border-color: white;
+    border-radius: 30px;
+    animation: pulso-sombra 3s ease-in-out infinite ;
+}
+
+.formulario {
+    margin: 20px;
+}
+
+.form {
+    color: white;
+    font-size: 25px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.form:hover {
+    font-weight: bold;
+}
+
+.forma {
+    margin-block: 8px;
+    padding-inline: 5px;
+    border-style: double;
+    border-width: 4px;
+    border-color: white;
+}
+
+.clave-valor {
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    padding-inline: 30px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center
+}
+
+.SCP-logo {
+    transform: scale(1);
+    transition: 0.25s;
+}
+
+.SCP-logo:hover {
+    transform: scale(1.10);
+    transition: 0.25s;
+}
+
+.login-button {
+    background-color: black;
+    border-width: 4px;
+    color: white;
+    font-size: bold;
+    padding: 5px;
+    border-radius: 30px;
+    font-family: 'Courier New', Courier, monospace;
+    transform: scale(1);
+    transition: 0.25s;
+}
+
+.login-button:hover {
+    border-color: white;
+    box-shadow: 0px 0px 15px 3px white;
+    transition: 0.25s;
+    transform: scale(1.05);
+}
+
+.login-button:active {
+    color: yellow;
+    background-color: rgb(54, 54, 54);
+    font-weight: bold;
+    transform: scale(0.85);
+    transition: 0.25s;
+}
+
+.cuadro-texto {
+    margin-left: 10px;
+    justify-content: right;
+    margin-block: 10px; 
+    width: 170px;
+    height: 33px;
+    border-style: groove;
+    border-color: gray;
+    border-width: 5px;
+    font-size: 20px;
+    font-family: Courier, monospace;
+    transition: background-color 0.50s;
+}
+
+.cuadro-texto:focus {
+    border-color: white;
+}
+
+.cuadro-texto:hover {
+    transition: background-color 0.50s;
+    background-color: rgb(230, 231, 174);
+}
+
+.forms {
+    display: flex;
+    flex-direction: column;
+}
+
+.valores {
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes pulso-sombra {
+    0%, 100% { box-shadow: 0px 0px 20px white; }
+    50% { box-shadow: 1px 1px 60px white; }
+}
