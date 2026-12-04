@@ -1,0 +1,656 @@
+/* =========================================================
+   SCP Fundación - hoja de estilos principal
+   Base: estética y animaciones de Yoel
+   Añadido en la fusión: tablas, vídeo, enlaces externos,
+   glosario, índice anidado válido y diseño responsive
+   ========================================================= */
+
+html {
+    min-height: 100vh;
+    background-color: black;
+    background-image: url(../images/background.png);
+    background-repeat: repeat;
+    background-size: 2048px, 2048px;
+}
+
+.logoSCP {
+    width: 450px;
+    max-width: 100%;
+    object-fit: cover;
+    margin-left: 1%;
+}
+
+.documentacion {
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    padding: 3px 100px;
+    transition: 0.25s;
+}
+
+.documentacion:hover {
+    border-radius: 100px;
+    background-color: rgba(255, 0, 0, 0.589);
+    transition: 0.25s;
+}
+
+.negrita {
+    font-weight: 900;
+}
+
+h1, h2 {
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    padding: 3px 100px;
+    font-size: 2em;
+    font-weight: 900;
+    transition: 0.25s;
+}
+
+h1:hover, h2:hover {
+    border-radius: 100px;
+    background-color: rgba(172, 255, 47, 0.589);
+    transition: 0.25s;
+}
+
+/* Título principal de cada página (cursor de terminal parpadeante) */
+.cuerpo h1 {
+    font-size: 2.6em;
+    text-shadow: 0 0 12px white;
+}
+
+.cuerpo h1::after {
+    content: "_";
+    animation: parpadeo 1s steps(1) infinite;
+}
+
+.basecuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.cuerpo {
+    flex: 1 1 0;
+    min-width: 0;
+    margin-right: 20px;
+    margin-left: 20px;
+    margin-bottom: 20px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    border-left-style: double;
+    border-right-style: double;
+    border-top-style: groove;
+    border-bottom-style: groove;
+    border-left-width: 12px;
+    border-right-width: 12px;
+    border-top-width: 12px;
+    border-bottom-width: 12px;
+    border-color: white;
+    border-radius: 20px;
+    background-image: url(../images/login.png);
+    background-size: cover;
+}
+
+.indicecuerpo {
+    flex: 1;
+    margin-left: 20px;
+    margin-right: 20px;
+    margin-bottom: 20px;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    border-left-style: double;
+    border-right-style: double;
+    border-top-style: groove;
+    border-bottom-style: groove;
+    border-left-width: 12px;
+    border-right-width: 12px;
+    border-top-width: 12px;
+    border-bottom-width: 12px;
+    border-color: white;
+    border-radius: 20px;
+    font-family:'Courier New', Courier, monospace;
+    color: rgb(60, 255, 0);
+    transition: background-color 0.25s;
+    background-color: black;
+}
+
+.indicecuerpo:hover {
+    transition: 0.25s;
+    background-color: rgb(54, 54, 54);
+    box-shadow: inset 0px 0px 35px 20px black;
+}
+
+.indicecuerpo:active {
+    transition: 0.25s;
+    background-color: black;
+}
+
+.indicecuerpo h2 {
+    color: rgb(60, 255, 0);
+    text-align: left;
+}
+
+/* ---------- Índice (lista anidada válida) ---------- */
+
+/* Los marcadores se dibujan con ::before dentro del propio enlace/carpeta,
+   así el punto se desplaza junto al texto al pasar el ratón (como en el original) */
+.indicecuerpo ul {
+    list-style: none;
+}
+
+.indicecuerpo li > a,
+.indicecuerpo li > .carpeta {
+    position: relative;
+}
+
+.indicecuerpo li > a::before,
+.indicecuerpo li > .carpeta::before {
+    position: absolute;
+    left: -1.3em;
+    top: -2px;
+}
+
+.indicedatos > a::before {
+    content: "\25E6";
+}
+
+.indiceficheros > a::before {
+    content: "\25AA";
+}
+
+.indicecarpetas > .carpeta::before {
+    content: "\2022";
+}
+
+.indicetabla {
+    flex: 0 0 370px;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background-repeat: repeat;
+}
+
+.tabla-cuerpo {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.indicecuerpo a,
+.indicecuerpo .carpeta {
+    display: inline-block;
+    border: 2px solid transparent;
+    transition: 0.4s;
+}
+
+.indicecuerpo a:link {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+}
+
+.indicecuerpo a:visited {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+}
+
+.indicecuerpo a:hover {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+    border-style: ridge;
+    border-color: rgb(60, 255, 0);
+    transform: translateX(5px);
+}
+
+.indicecuerpo a:focus {
+    color: rgb(60, 255, 0);
+    text-decoration: none;
+    border-style: ridge;
+    border-color: rgb(60, 255, 0);
+}
+
+.indicecuerpo a:active {
+    color: yellow;
+    text-decoration: none;
+    border-style: ridge;
+    border-color: yellow;
+}
+
+.indicecuerpo .carpeta:hover {
+    transform: translateX(5px);
+}
+
+/* Página actual marcada en el índice */
+.indicecuerpo a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+/* ---------- Pie de página ---------- */
+
+.footer {
+    box-shadow: inset 0px 0px 40px -5px white;
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    font-family:'Courier New', Arial, Helvetica, sans-serif;
+    justify-content: center;
+    border-style: ridge;
+    border-width: 5px;
+    border-radius: 20px;
+    margin-inline: 20px;
+}
+
+.footer div {
+    flex-direction: column;
+    text-align: center;
+    margin-inline: 5px;
+    padding-inline: 20px;
+}
+
+.valor {
+    color: yellow;
+}
+
+.valor:hover {
+    text-decoration: underline;
+}
+
+.footer a.valor {
+    text-decoration: none;
+}
+
+.footer a.valor:hover {
+    text-decoration: underline;
+}
+
+.clave {
+    color: rgb(255, 136, 245);
+}
+
+/* ---------- Cabecera y botón de cerrar sesión ---------- */
+
+.header {
+    display: flex;
+    flex-direction: row;
+}
+
+.logout {
+    display: flex;
+    flex-direction: row-reverse;
+    flex: 1;
+    padding: 20px;
+    margin: 100px 20px 0 0;
+}
+
+.logout button {
+    color: white;
+    font-weight: bold;
+    background-color: black;
+    border-color: white;
+    border-width: 5px;
+    padding-inline: 15px;
+    padding-block: 10px;
+    border-radius: 20px;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.logout button:hover {
+    border-color: red;
+    box-shadow: 0px 0px 15px 5px red;
+    transform: scale(1.10);
+    transition: 0.25s;
+}
+
+.logout button:active {
+    border-color: red;
+    background-color: rgb(131, 0, 0);
+    color: yellow;
+    transform: scale(0.85);
+    transition: 0.25s;
+}
+
+/* ---------- Spinner del easter egg ---------- */
+
+.symbol {
+    color: white;
+    padding: 3px 100px;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.spinner {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    font-family: monospace;
+}
+
+.spinner:visited {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:active {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:focus {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.spinner::after {
+    content: "|";
+    animation: girarspinner 0.6s steps(1) infinite;
+}
+
+/* =========================================================
+   NUEVO: enlaces dentro del contenido
+   ========================================================= */
+
+.documentacion a,
+.tabla-contenedor a {
+    color: rgb(60, 255, 0);
+    text-decoration: underline;
+    transition: 0.25s;
+}
+
+.documentacion a:visited,
+.tabla-contenedor a:visited {
+    color: rgb(60, 255, 0);
+}
+
+.documentacion a:hover,
+.tabla-contenedor a:hover,
+.documentacion a:focus,
+.tabla-contenedor a:focus {
+    color: yellow;
+    text-shadow: 0 0 8px yellow;
+}
+
+.documentacion a:active,
+.tabla-contenedor a:active {
+    color: red;
+}
+
+/* Indicador visual de enlace externo */
+a[target="_blank"]::after {
+    content: " \2197";
+    font-size: 0.85em;
+}
+
+a.sin-flecha::after {
+    content: none;
+}
+
+/* Glosario (lista de definiciones) */
+.documentacion dt {
+    font-weight: 900;
+    color: yellow;
+    margin-top: 12px;
+}
+
+.documentacion dd {
+    margin-left: 30px;
+}
+
+.documentacion ul,
+.documentacion ol {
+    line-height: 1.7;
+}
+
+.documentacion li {
+    transition: 0.4s;
+}
+
+.documentacion li:hover {
+    transform: translateX(8px);
+}
+
+/* =========================================================
+   NUEVO: tablas
+   ========================================================= */
+
+.tabla-contenedor {
+    margin: 10px 40px 30px;
+    overflow-x: auto;
+}
+
+.tabla-scp {
+    width: 100%;
+    border-collapse: collapse;
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 5px double white;
+}
+
+.tabla-scp caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: rgb(60, 255, 0);
+    padding: 8px 0;
+}
+
+.tabla-scp th,
+.tabla-scp td {
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.tabla-scp thead th {
+    background-color: black;
+    color: rgb(60, 255, 0);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tabla-scp tbody th {
+    color: yellow;
+    white-space: nowrap;
+}
+
+.tabla-scp tbody tr {
+    transition: background-color 0.25s;
+}
+
+.tabla-scp tbody tr:hover {
+    background-color: rgba(255, 0, 0, 0.589);
+}
+
+.tabla-scp tfoot td {
+    background-color: black;
+    color: rgb(255, 136, 245);
+    font-weight: bold;
+    text-align: right;
+}
+
+.tabla-scp td.descripcion {
+    min-width: 260px;
+    line-height: 1.5;
+}
+
+.tabla-scp td.descripcion p {
+    margin: 0 0 10px;
+}
+
+.tabla-scp td.descripcion p:last-child {
+    margin-bottom: 0;
+}
+
+/* Miniaturas de los expedientes */
+.miniatura {
+    display: block;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    object-position: top;
+    border: 3px ridge white;
+    border-radius: 10px;
+    transition: 0.25s;
+}
+
+.miniatura:hover {
+    transform: scale(1.4);
+    box-shadow: 0 0 15px 3px white;
+    position: relative;
+    z-index: 2;
+}
+
+/* Etiquetas de clase de contención (texto + color, nunca solo color) */
+.clase {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 2px solid;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.clase-safe {
+    color: rgb(60, 255, 0);
+}
+
+.clase-euclid {
+    color: yellow;
+}
+
+.clase-keter {
+    color: rgb(255, 90, 90);
+}
+
+.clase-thaumiel {
+    color: rgb(0, 217, 255);
+}
+
+.clase-apollyon {
+    color: rgb(255, 136, 245);
+}
+
+/* =========================================================
+   NUEVO: vídeo de YouTube
+   ========================================================= */
+
+.video-marco {
+    aspect-ratio: 16 / 9;
+    max-width: 900px;
+    margin: 10px 100px 10px;
+    border: 12px double white;
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: black;
+    animation: pulso-sombra 3s ease-in-out infinite;
+}
+
+.video-marco iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.video-pie {
+    font-family:'Courier New', Courier, monospace;
+    color: white;
+    margin: 0 100px 30px;
+    max-width: 900px;
+}
+
+.video-pie a {
+    color: rgb(60, 255, 0);
+}
+
+.video-pie a:hover {
+    color: yellow;
+}
+
+/* =========================================================
+   Animaciones
+   ========================================================= */
+
+@keyframes girarspinner {
+    0% { content: "|"; }
+    25% { content: "/"; }
+    50% { content: "-"; }
+    75% { content: "\\"; }
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes pulso-sombra {
+    0%, 100% { box-shadow: 0px 0px 20px white; }
+    50% { box-shadow: 1px 1px 60px white; }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .tabla-cuerpo {
+        flex-direction: column;
+    }
+
+    .cuerpo {
+        flex: none;
+        width: auto;
+    }
+
+    .indicetabla {
+        flex: none;
+        min-width: 0;
+    }
+
+    .indicecuerpo {
+        margin-top: 0;
+    }
+
+    .logout {
+        margin-top: 20px;
+        padding: 10px;
+    }
+
+    .documentacion,
+    h1, h2,
+    .symbol {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .documentacion:hover,
+    h1:hover, h2:hover {
+        border-radius: 30px;
+    }
+
+    .tabla-contenedor,
+    .video-marco,
+    .video-pie {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+
+    .cuerpo h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.5em;
+    }
+}
